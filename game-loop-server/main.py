@@ -25,14 +25,14 @@ if __name__ == "__main__":
         
         # Create independent processes for vision and game logic
         vision_process = Process(target=players_detection, args=(shared_state, state_lock))
-        game_process = Process(target=game_loop, args=(shared_state, state_lock))
+        # game_process = Process(target=game_loop, args=(shared_state, state_lock))
 
         # Start the processes
         vision_process.start()
-        game_process.start()
+        # game_process.start()
 
         # Wait for them to finish (e.g. when pressing 'q' in the vision window)
         vision_process.join()
-        game_process.join()
+        # game_process.join()
         
     print("Server shut down successfully.")
