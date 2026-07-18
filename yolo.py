@@ -11,7 +11,7 @@ cap = cv2.VideoCapture(ruta_video)
 
 # Configuramos la ventana
 cv2.namedWindow("Analisis YOLO (CPU)", cv2.WINDOW_NORMAL)
-cv2.resizeWindow("Analisis YOLO (CPU)", 800, 800)
+cv2.resizeWindow("Analisis YOLO (CPU)", 400, 600)
 
 while cap.isOpened():
     exito, frame = cap.read()
@@ -39,7 +39,7 @@ while cap.isOpened():
 
     # 3. Predicción forzada a CPU
     # verbose=False evita que la consola se llene de texto en cada frame
-    resultados = modelo.predict(recorte_central, classes=[0, 2], conf=0.5, device='cpu', verbose=False)
+    resultados = modelo.predict(recorte_central, classes=[0, 15], conf=0.5, device='cpu', verbose=False)
     
     # 4. Dibujar y mostrar
     frame_final = resultados[0].plot()
