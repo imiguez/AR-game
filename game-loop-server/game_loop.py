@@ -1,22 +1,30 @@
 import time
+import math
 
 def game_loop(shared_state, state_lock):
-    print("Game Loop thread/process started.")
+    print("[Game Loop] Loop thread started.")
     
-    fps = 30
+    fps = 10  # Reduced print frequency so it doesn't flood the console
     interval = 1.0 / fps
     
-    while shared_state.get("game_running", True):
+    while True:
         start_time = time.time()
         
-        # Read shared variables using the lock
+        # Check if game is running and retrieve player snapshot
         with state_lock:
-            cars = shared_state.get("latest_car_positions", {})
+            if not shared_state.get("game_running", True):
+                break
+            # Create a shallow copy list of active player objects
+            players = list(shared_state.get("players", {}).values())
         
         # --- GAME LOGIC ---
-        # Process your game logic based on computer vision here.
-        if cars:
-            print(f"[Game Loop] Current state: {len(cars)} cars detected (IDs: {list(cars.keys())}).")
+        # Process game state based on player positions and orientations
+        if players:
+            player_details = [
+                f"{p.name} -> Pos: ({p.x:3d}, {p.y:3d}), Heading: {math.degrees(p.rotation):+6.1f} deg, Item: {p.item.name if p.item else 'None'}"
+                for p in players
+            ]
+            print(f"[Game Loop] Active Players: [ {', '.join(player_details)} ]")
             
         # Control FPS (constant refresh rate)
         end_time = time.time()
@@ -24,4 +32,4 @@ def game_loop(shared_state, state_lock):
         wait_time = max(0.001, interval - elapsed_time)
         time.sleep(wait_time)
         
-    print("Game Loop thread/process finished.")
+    print("[Game Loop] Loop thread finished.")
